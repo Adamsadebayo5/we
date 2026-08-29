@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sign Up</title>
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
 
@@ -63,55 +64,6 @@
       </div>
     </div>
   </div>
-
-  <script>
-    document.getElementById('signupForm').addEventListener('submit', function(event) {
-      event.preventDefault();
-      let isValid = true;
-
-      const fullName = document.getElementById('fullName');
-      const email = document.getElementById('email');
-      const password = document.getElementById('password');
-      const confirmPassword = document.getElementById('confirmPassword');
-
-      const nameError = document.getElementById('nameError');
-      const emailError = document.getElementById('emailError');
-      const passwordError = document.getElementById('passwordError');
-      const confirmPasswordError = document.getElementById('confirmPasswordError');
-
-      // Reset errors
-      nameError.style.display = 'none';
-      emailError.style.display = 'none';
-      passwordError.style.display = 'none';
-      confirmPasswordError.style.display = 'none';
-
-      if (!fullName.value.trim()) {
-        nameError.style.display = 'block';
-        isValid = false;
-      }
-
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(email.value.trim())) {
-        emailError.style.display = 'block';
-        isValid = false;
-      }
-
-      if (password.value.length < 6) {
-        passwordError.style.display = 'block';
-        isValid = false;
-      }
-
-      if (password.value !== confirmPassword.value || !confirmPassword.value) {
-        confirmPasswordError.style.display = 'block';
-        isValid = false;
-      }
-
-      if (isValid) {
-        alert('Sign up successful!');
-        this.reset();
-      }
-    });
-  </script>
 
 </body>
 </html>
